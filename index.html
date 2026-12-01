@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#21140e" />
+  <title>เรือนไม้กีตาร์ | Guitar House</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --wood-950: #170f0b;
+      --wood-900: #21140e;
+      --wood-800: #302016;
+      --wood-700: #493021;
+      --wood-600: #69452e;
+      --wood-500: #8e603d;
+      --wood-300: #c9a477;
+      --cream: #f0dfc2;
+      --muted: #c0a789;
+      --gold: #e7b66c;
+      --line: rgba(235, 206, 166, .2);
+      --shadow: 0 18px 42px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(142, 96, 61, .28), transparent 35rem),
+        repeating-linear-gradient(3deg, rgba(255,255,255,.012) 0 2px, transparent 2px 8px),
+        linear-gradient(125deg, var(--wood-950), var(--wood-900) 48%, #28180f);
+      font-family: "Leelawadee UI", Tahoma, sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(29, 18, 12, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(231,182,108,.55);
+      border-radius: 50%;
+      color: var(--gold);
+      background: linear-gradient(145deg, #55371f, #24170f);
+      font-size: 21px;
+    }
+    .brand small { display: block; color: var(--muted); font-size: 11px; letter-spacing: 1.5px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border: 1px solid rgba(231,182,108,.35);
+      border-radius: 9px;
+      color: var(--cream);
+      background: linear-gradient(145deg, #785032, #51351f);
+      box-shadow: 0 5px 16px rgba(0,0,0,.2);
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.13); border-color: var(--gold); }
+    .button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .button.primary { color: #28180f; background: linear-gradient(135deg, #f1ca85, #c58a4c); font-weight: 800; }
+    .button.quiet { background: rgba(255,255,255,.035); box-shadow: none; }
+    .button.danger { background: linear-gradient(145deg, #753e2d, #4d281f); }
+    .button.small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 28px auto 24px;
+      padding: clamp(30px, 6vw, 68px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background:
+        linear-gradient(90deg, rgba(24,15,10,.96) 3%, rgba(37,23,15,.89) 55%, rgba(53,34,21,.7)),
+        repeating-linear-gradient(90deg, #553a27 0 3px, #62432d 3px 7px, #4b3222 7px 10px);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "♫";
+      position: absolute;
+      right: 7%;
+      top: 50%;
+      color: rgba(231,182,108,.14);
+      font-family: Georgia, serif;
+      font-size: clamp(150px, 28vw, 340px);
+      line-height: 1;
+      transform: translateY(-54%) rotate(-12deg);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 650px; }
+    .eyebrow { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+    h1 { margin: 14px 0 12px; font-size: clamp(32px, 6vw, 58px); line-height: 1.12; }
+    h1 span { color: var(--gold); }
+    .hero p { max-width: 520px; color: var(--muted); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
+
+    .promo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 20px 0 34px;
+      padding: 16px 20px;
+      border: 1px solid rgba(231,182,108,.42);
+      border-radius: 13px;
+      background: linear-gradient(100deg, rgba(112,72,41,.65), rgba(54,34,21,.72));
+    }
+    .promo-icon { font-size: 27px; }
+    .promo strong { color: #f2c983; }
+    .promo p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 17px; }
+    .section-heading h2 { margin: 0; font-size: clamp(23px, 4vw, 30px); }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+    .catalog { padding: 14px 0 34px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(150deg, rgba(77,51,33,.88), rgba(39,26,18,.96));
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(231,182,108,.55); }
+    .guitar-art {
+      display: grid;
+      height: 150px;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 70%, rgba(219,163,91,.2), transparent 50%),
+        repeating-linear-gradient(8deg, rgba(255,255,255,.018) 0 2px, transparent 2px 7px),
+        linear-gradient(140deg, #513822, #2b1d13);
+      font-size: 66px;
+      text-shadow: 0 10px 18px rgba(0,0,0,.3);
+    }
+    .card-body { padding: 17px; }
+    .type-tag {
+      display: inline-flex;
+      padding: 4px 9px;
+      border: 1px solid rgba(231,182,108,.28);
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(0,0,0,.12);
+      font-size: 12px;
+    }
+    .card h3 { min-height: 48px; margin: 11px 0 5px; font-size: 17px; }
+    .stock { margin: 0; color: var(--muted); font-size: 13px; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 17px; }
+    .price { color: #f1c47f; font-size: 19px; font-weight: 800; white-space: nowrap; }
+    .empty-state { grid-column: 1 / -1; padding: 35px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; }
+
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 18px; align-items: start; padding: 12px 0 55px; }
+    .panel {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(65,43,29,.9), rgba(38,25,17,.94));
+      box-shadow: var(--shadow);
+    }
+    .panel h2 { margin: 0 0 17px; font-size: 22px; }
+    .cart-list { display: grid; gap: 10px; }
+    .cart-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .cart-row:last-child { border-bottom: 0; }
+    .cart-name { font-weight: 700; }
+    .cart-sub { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .quantity { display: flex; align-items: center; gap: 7px; }
+    .quantity button {
+      width: 29px; height: 29px; padding: 0; border: 1px solid var(--line); border-radius: 7px;
+      background: rgba(255,255,255,.04); cursor: pointer;
+    }
+    .quantity button:hover { border-color: var(--gold); color: var(--gold); }
+    .cart-empty { margin: 0; color: var(--muted); line-height: 1.7; }
+    .cart-summary { display: grid; gap: 9px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .summary-line { display: flex; justify-content: space-between; gap: 12px; }
+    .gift-line { color: #f1c47f; }
+    .total-line { font-size: 19px; font-weight: 800; }
+    .checkout { width: 100%; margin-top: 15px; }
+    .checkout:disabled { opacity: .48; cursor: not-allowed; transform: none; filter: none; }
+    .fine-print { margin: 10px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+
+    .admin-panel { margin: 0 0 55px; scroll-margin-top: 90px; }
+    .admin-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .admin-head h2 { margin: 0; }
+    .admin-note { margin: 6px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .admin-form { display: grid; grid-template-columns: 1.6fr 1fr .9fr .7fr 1.2fr auto; gap: 10px; margin: 17px 0; }
+    .field { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+    .field input[type="file"] { min-width: 0; padding: 6px; font-size: 12px; }
+    .guitar-photo { width: 100%; height: 100%; padding: 8px; object-fit: contain; }
+    .admin-table .image-field { min-width: 150px; }
+    .admin-photo { display: block; width: 64px; height: 64px; margin-bottom: 6px; border-radius: 6px; object-fit: contain; background: rgba(0,0,0,.16); }
+    input, select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--cream);
+      background: #281a11;
+    }
+    input::placeholder { color: #9c8268; }
+    .admin-table-wrap { overflow-x: auto; }
+    .admin-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .admin-table th { padding: 10px; color: var(--gold); text-align: left; font-size: 12px; }
+    .admin-table td { padding: 9px; border-top: 1px solid var(--line); }
+    .admin-table input, .admin-table select { min-width: 95px; }
+    .admin-table .name-field { min-width: 180px; }
+    .admin-actions { display: flex; gap: 7px; }
+    .footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 13px; }
+    .toast {
+      position: fixed;
+      z-index: 10;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(380px, calc(100% - 40px));
+      padding: 13px 17px;
+      border: 1px solid rgba(231,182,108,.45);
+      border-radius: 10px;
+      background: #352316;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 760px) {
+      .nav-links a:not(.button) { display: none; }
+      .nav { min-height: 64px; }
+      .lower-grid { grid-template-columns: 1fr; }
+      .admin-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-form .button { grid-column: 1 / -1; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      .nav-links { gap: 8px; }
+      .nav-links .button { min-height: 37px; padding: 7px 10px; font-size: 12px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .hero { margin-top: 14px; padding: 27px 21px; }
+      .promo { align-items: flex-start; padding: 13px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .admin-form { grid-template-columns: 1fr; }
+      .admin-form .button { grid-column: auto; }
+      .card-bottom { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="เมนูหลัก">
+      <a class="brand" href="#home" aria-label="เรือนไม้กีตาร์ หน้าแรก">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>เรือนไม้กีตาร์<small>GUITAR HOUSE</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#catalog">เลือกซื้อกีตาร์</a>
+        <a href="#cart">ตะกร้า <span id="nav-cart-count">(0)</span></a>
+        <a class="button quiet" href="#admin" id="admin-link">⚙ จัดการร้าน</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap" id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">เสียงไม้แท้ • เสียงดนตรีที่เป็นคุณ</div>
+        <h1>เลือกกีตาร์ตัวโปรด<br /><span>ในสไตล์ของคุณ</span></h1>
+        <p>รวมกีตาร์คัดคุณภาพในบรรยากาศเรือนไม้อบอุ่น เลือกตัวที่ใช่ในราคาสบายกระเป๋า พร้อมบริการดูแลจากคนรักเสียงเพลง</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#catalog">เลือกกีตาร์ของคุณ <span aria-hidden="true">→</span></a>
+          <a class="button quiet" href="#cart">ดูตะกร้าสินค้า</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo" aria-label="โปรโมชัน">
+      <span class="promo-icon" aria-hidden="true">🎁</span>
+      <div><strong>โปรพิเศษ ซื้อกีตาร์ 2 ตัว แถมที่ตั้งสายกีตาร์ 1 อัน</strong><p>รับสิทธิ์อัตโนมัติทุกครั้งที่มีกีตาร์ครบ 2 ตัวในตะกร้า</p></div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="section-heading">
+        <div><div class="eyebrow">คัดมาเพื่อคุณ</div><h2>กีตาร์พร้อมส่ง</h2></div>
+        <p>กีตาร์ทุกรุ่นราคาไม่เกิน 15,000 บาท</p>
+      </div>
+      <div id="product-list" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel" id="cart">
+        <h2>🛒 ตะกร้าสินค้า <span id="cart-count" class="type-tag">0 ตัว</span></h2>
+        <div id="cart-items" class="cart-list"></div>
+        <div class="cart-summary">
+          <div class="summary-line"><span>ยอดรวมสินค้า</span><strong><span id="cart-total">0</span> บาท</strong></div>
+          <div class="summary-line gift-line"><span>🎁 ที่ตั้งสายกีตาร์ (ของแถม)</span><strong id="gift-count">0 อัน</strong></div>
+          <div class="summary-line total-line"><span>ยอดชำระ</span><span><span id="checkout-total">0</span> บาท</span></div>
+        </div>
+        <button class="button primary checkout" id="checkout-button" type="button" disabled>ยืนยันคำสั่งซื้อ</button>
+        <p class="fine-print">ซื้อกีตาร์ครบทุก 2 ตัว รับที่ตั้งสายฟรี 1 อัน</p>
+      </div>
+      <aside class="panel">
+        <h2>เรื่องเสียง เราใส่ใจ</h2>
+        <p class="cart-empty">เลือกกีตาร์ที่เหมาะกับสไตล์ของคุณได้เลย สินค้าทุกชิ้นแสดงราคาและจำนวนคงเหลือชัดเจน</p>
+        <p class="cart-empty" style="margin-top:12px">มีคำถาม? แวะดูรุ่นที่สนใจ แล้วติดต่อร้านเพื่อสอบถามรายละเอียดเพิ่มเติมได้</p>
+      </aside>
+    </section>
+
+    <section class="panel admin-panel" id="admin" hidden>
+      <div class="admin-head">
+        <h2>⚙ จัดการสินค้า</h2>
+        <button class="button quiet small" id="close-admin" type="button">ซ่อนแผงจัดการ</button>
+      </div>
+      <p class="admin-note">โหมดผู้ดูแลสำหรับเดโม: เพิ่ม แก้ไข และลบสินค้า พร้อมอัปโหลดรูปได้ ข้อมูลบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ใช่ระบบเข้าสู่ระบบสำหรับร้านที่ใช้งานจริง</p>
+      <form class="admin-form" id="add-product-form">
+        <label class="field">ชื่อกีตาร์<input name="name" maxlength="80" placeholder="เช่น Yamaha F310" required /></label>
+        <label class="field">ประเภท
+          <select name="type">
+            <option>กีตาร์โปร่ง</option><option>กีตาร์ไฟฟ้า</option><option>กีตาร์คลาสสิก</option><option>กีตาร์เบส</option>
+          </select>
+        </label>
+        <label class="field">ราคา (ไม่เกิน 15,000)<input name="price" type="number" min="1" max="15000" step="1" placeholder="ราคา" required /></label>
+        <label class="field">จำนวนคงเหลือ<input name="stock" type="number" min="0" max="9999" step="1" value="1" required /></label>
+        <label class="field">รูปสินค้า<input name="image" type="file" accept="image/*" /></label>
+        <button class="button primary" type="submit">＋ เพิ่มสินค้า</button>
+      </form>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>ชื่อสินค้า</th><th>รูปสินค้า</th><th>ประเภท</th><th>ราคา (บาท)</th><th>สต็อก</th><th>จัดการ</th></tr></thead>
+          <tbody id="admin-product-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap">เรือนไม้กีตาร์ · เติมเสียงเพลงให้ทุกวัน</div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "guitar-house-products";
+    const MAX_PRICE = 15000;
+    const initialGuitars = [
+      { id: "wood-01", name: "Yamaha F310", type: "กีตาร์โปร่ง", price: 4990, stock: 5, image: "./a8305031-06c7-40dd-b5bf-59010d459d4e.webp" },
+      { id: "wood-02", name: "Fender FA-125", type: "กีตาร์โปร่ง", price: 6900, stock: 4, image: "./85c59f13-1c4f-47a6-8b1a-a8d5115968e5.webp" },
+      { id: "wood-03", name: "Ibanez GRX40", type: "กีตาร์ไฟฟ้า", price: 8990, stock: 3, image: "./26cabc70-5afc-4063-9aa2-7713034566cc.png" },
+      { id: "wood-04", name: "Cort AD810", type: "กีตาร์โปร่ง", price: 5900, stock: 6, image: "./ae157c52-673f-4647-a797-1017538c7d9c.webp" },
+      { id: "wood-05", name: "Valencia VC204", type: "กีตาร์คลาสสิก", price: 3290, stock: 5, image: "./87a91a87-47f6-42e5-ba3d-88200016afc9.webp" },
+      { id: "wood-06", name: "Squier Sonic Stratocaster", type: "กีตาร์ไฟฟ้า", price: 10900, stock: 2, image: "./2810f2c1-65f6-49f3-a988-2cf10d99a3d4.png" }
+    ];
+    const typeIcons = {
+      "กีตาร์โปร่ง": "🎸",
+      "กีตาร์ไฟฟ้า": "🎸",
+      "กีตาร์คลาสสิก": "🎼",
+      "กีตาร์เบส": "🎸"
+    };
+    const cart = new Map();
+    const productList = document.getElementById("product-list");
+    const adminPanel = document.getElementById("admin");
+    let guitars = loadProducts();
+    let toastTimer;
+
+    function loadProducts() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return initialGuitars.map((item) => ({ ...item }));
+      try {
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed) || parsed.some((item) =>
+          !item || typeof item.id !== "string" || typeof item.name !== "string" ||
+          typeof item.type !== "string" || !Number.isInteger(item.price) ||
+          item.price < 1 || item.price > MAX_PRICE || !Number.isInteger(item.stock) ||
+          item.stock < 0 || (item.image !== undefined &&
+            (typeof item.image !== "string" ||
+              (!item.image.startsWith("data:image/") &&
+                !initialGuitars.some((product) => product.id === item.id && product.image === item.image))))
+        )) throw new Error("ข้อมูลสินค้าในเบราว์เซอร์ไม่ถูกต้อง");
+        return parsed.map((item) => {
+          if (item.image !== undefined) return item;
+          const defaultProduct = initialGuitars.find((product) => product.id === item.id);
+          return defaultProduct ? { ...item, image: defaultProduct.image } : item;
+        });
+      } catch (error) {
+        console.error("ไม่สามารถโหลดข้อมูลสินค้าได้", error);
+        showToast("ข้อมูลสินค้าที่บันทึกไว้อ่านไม่ได้ กรุณาเปิดคอนโซลเพื่อตรวจสอบ");
+        return initialGuitars.map((item) => ({ ...item }));
+      }
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(guitars));
+        return true;
+      } catch (error) {
+        console.error("ไม่สามารถบันทึกข้อมูลสินค้าได้", error);
+        showToast("บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์");
+        return false;
+      }
+    }
+
+    function readProductImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("กรุณาเลือกไฟล์รูปภาพ"));
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          reject(new Error("ขนาดรูปต้องไม่เกิน 5 MB"));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("อ่านไฟล์รูปไม่สำเร็จ"));
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = () => reject(new Error("ไฟล์นี้ไม่ใช่รูปภาพที่รองรับ"));
+          image.onload = () => {
+            const scale = Math.min(1, 1200 / image.width, 900 / image.height);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+            const context = canvas.getContext("2d");
+            if (!context) {
+              reject(new Error("เตรียมรูปภาพไม่สำเร็จ"));
+              return;
+            }
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+            if (dataUrl.length > 1.5 * 1024 * 1024) {
+              reject(new Error("รูปหลังปรับขนาดมีขนาดใหญ่เกินไป"));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          image.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function makeButton(text, className, onClick, label) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.textContent = text;
+      if (label) button.setAttribute("aria-label", label);
+      button.addEventListener("click", onClick);
+      return button;
+    }
+
+    function renderProducts() {
+      productList.replaceChildren();
+      if (!guitars.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "ยังไม่มีสินค้าในร้าน เพิ่มสินค้าได้จากแผงจัดการร้าน";
+        productList.appendChild(empty);
+        return;
+      }
+
+      guitars.forEach((guitar) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const art = document.createElement("div");
+        art.className = "guitar-art";
+        if (guitar.image) {
+          const image = document.createElement("img");
+          image.className = "guitar-photo";
+          image.src = guitar.image;
+          image.alt = guitar.name;
+          art.appendChild(image);
+        } else {
+          art.setAttribute("aria-hidden", "true");
+          art.textContent = typeIcons[guitar.type] || "🎸";
+        }
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const tag = document.createElement("span");
+        tag.className = "type-tag";
+        tag.textContent = guitar.type;
+        const title = document.createElement("h3");
+        title.textContent = guitar.name;
+        const stock = document.createElement("p");
+        stock.className = "stock";
+        stock.textContent = guitar.stock ? `พร้อมส่ง · เหลือ ${guitar.stock} ตัว` : "สินค้าหมดชั่วคราว";
+        const bottom = document.createElement("div");
+        bottom.className = "card-bottom";
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = `${guitar.price.toLocaleString("th-TH")} บาท`;
+        const addButton = makeButton(
+          guitar.stock ? "เพิ่มลงตะกร้า" : "สินค้าหมด",
+          "button small primary",
+          () => addToCart(guitar.id),
+          `เพิ่ม ${guitar.name} ลงตะกร้า`
+        );
+        addButton.disabled = guitar.stock < 1;
+        bottom.append(price, addButton);
+        body.append(tag, title, stock, bottom);
+        card.append(art, body);
+        productList.appendChild(card);
+      });
+    }
+
+    function cartQuantity() {
+      return Array.from(cart.values()).reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function addToCart(id) {
+      const guitar = guitars.find((item) => item.id === id);
+      if (!guitar || guitar.stock < 1) return;
+      const current = cart.get(id);
+      if (current && current.quantity >= guitar.stock) {
+        showToast("เลือกครบจำนวนสินค้าที่มีในสต็อกแล้ว");
+        return;
+      }
+      cart.set(id, { quantity: (current?.quantity || 0) + 1 });
+      renderCart();
+      showToast(`เพิ่ม ${guitar.name} ลงตะกร้าแล้ว`);
+    }
+
+    function changeQuantity(id, amount) {
+      const item = cart.get(id);
+      const guitar = guitars.find((product) => product.id === id);
+      if (!item || !guitar) return;
+      const next = item.quantity + amount;
+      if (next <= 0) cart.delete(id);
+      else if (next <= guitar.stock) cart.set(id, { quantity: next });
+      else showToast("จำนวนสินค้าเกินสต็อกที่มี");
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items");
+      container.replaceChildren();
+      const count = cartQuantity();
+      document.getElementById("cart-count").textContent = `${count} ตัว`;
+      document.getElementById("nav-cart-count").textContent = `(${count})`;
+      let total = 0;
+
+      if (!count) {
+        const empty = document.createElement("p");
+        empty.className = "cart-empty";
+        empty.textContent = "ยังไม่มีสินค้าในตะกร้า เลือกกีตาร์ที่ชอบแล้วกดเพิ่มลงตะกร้าได้เลย";
+        container.appendChild(empty);
+      }
+
+      cart.forEach((entry, id) => {
+        const guitar = guitars.find((item) => item.id === id);
+        if (!guitar) return;
+        const lineTotal = guitar.price * entry.quantity;
+        total += lineTotal;
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        const details = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "cart-name";
+        name.textContent = guitar.name;
+        const sub = document.createElement("div");
+        sub.className = "cart-sub";
+        sub.textContent = `${guitar.price.toLocaleString("th-TH")} × ${entry.quantity} = ${lineTotal.toLocaleString("th-TH")} บาท`;
+        details.append(name, sub);
+        const quantity = document.createElement("div");
+        quantity.className = "quantity";
+        quantity.append(
+          makeButton("−", "", () => changeQuantity(id, -1), `ลดจำนวน ${guitar.name}`),
+          document.createTextNode(String(entry.quantity)),
+          makeButton("+", "", () => changeQuantity(id, 1), `เพิ่มจำนวน ${guitar.name}`)
+        );
+        row.append(details, quantity);
+        container.appendChild(row);
+      });
+
+      const gifts = Math.floor(count / 2);
+      document.getElementById("gift-count").textContent = `${gifts} อัน${count % 2 ? " (อีก 1 ตัวรับเพิ่ม)" : ""}`;
+      document.getElementById("cart-total").textContent = total.toLocaleString("th-TH");
+      document.getElementById("checkout-total").textContent = total.toLocaleString("th-TH");
+      document.getElementById("checkout-button").disabled = count === 0;
+    }
+
+    function renderAdmin() {
+      const list = document.getElementById("admin-product-list");
+      list.replaceChildren();
+      guitars.forEach((guitar) => {
+        const row = document.createElement("tr");
+        const nameCell = document.createElement("td");
+        const nameInput = document.createElement("input");
+        nameInput.className = "name-field";
+        nameInput.value = guitar.name;1. a_clean_modern_indoor_studio_style_product_photo.png — กีตาร์โปร่งสีขาว 42 นิ้ว
+        nameInput.maxLength = 80;
+        nameInput.setAttribute("aria-label", `ชื่อ ${guitar.name}`);
+        nameCell.appendChild(nameInput);
+
+        const imageCell = document.createElement("td");
+        if (guitar.image) {
+          const imagePreview = document.createElement("img");
+          imagePreview.className = "admin-photo";
+          imagePreview.src = guitar.image;
+          imagePreview.alt = `รูป ${guitar.name}`;
+          imageCell.appendChild(imagePreview);
+        }
+        const imageInput = document.createElement("input");
+        imageInput.className = "image-field";
+        imageInput.type = "file";
+        imageInput.accept = "image/*";
+        imageInput.setAttribute("aria-label", `รูป ${guitar.name}`);
+        imageInput.addEventListener("change", async () => {
+          const file = imageInput.files[0];
+          if (!file) return;
+          const previousImage = guitar.image;
+          try {
+            guitar.image = await readProductImage(file);
+            if (!saveProducts()) {
+              guitar.image = previousImage;
+              return;
+            }
+            renderProducts();
+            renderAdmin();
+            showToast("เปลี่ยนรูปสินค้าแล้ว");
+          } catch (error) {
+            console.error("ไม่สามารถอ่านรูปสินค้าได้", error);
+            showToast(error.message || "ไม่สามารถอ่านรูปสินค้าได้");
+            imageInput.value = "";
+          }
+        });
+        imageCell.appendChild(imageInput);
+
+        const typeCell = document.createElement("td");
+        const typeSelect = document.createElement("select");
+        typeSelect.setAttribute("aria-label", `ประเภท ${guitar.name}`);
+        Object.keys(typeIcons).forEach((type) => {
+          const option = document.createElement("option");
+          option.value = type;
+          option.textContent = type;
+          option.selected = type === guitar.type;
+          typeSelect.appendChild(option);
+        });
+        typeCell.appendChild(typeSelect);
+
+        const priceCell = document.createElement("td");
+        const priceInput = document.createElement("input");
+        priceInput.type = "number";
+        priceInput.min = "1";
+        priceInput.max = String(MAX_PRICE);
+        priceInput.step = "1";
+        priceInput.value = String(guitar.price);
+        priceInput.setAttribute("aria-label", `ราคา ${guitar.name}`);
+        priceCell.appendChild(priceInput);
+
+        const stockCell = document.createElement("td");
+        const stockInput = document.createElement("input");
+        stockInput.type = "number";
+        stockInput.min = "0";
+        stockInput.max = "9999";
+        stockInput.step = "1";
+        stockInput.value = String(guitar.stock);
+        stockInput.setAttribute("aria-label", `สต็อก ${guitar.name}`);
+        stockCell.appendChild(stockInput);
+
+        const actionCell = document.createElement("td");
+        const actions = document.createElement("div");
+        actions.className = "admin-actions";
+        actions.append(
+          makeButton("บันทึก", "button small", () => {
+            const price = Number(priceInput.value);
+            const stock = Number(stockInput.value);
+            const name = nameInput.value.trim();
+            if (!name || !Number.isInteger(price) || price < 1 || price > MAX_PRICE ||
+                !Number.isInteger(stock) || stock < 0 || stock > 9999) {
+              showToast("กรอกชื่อ ราคา 1–15,000 บาท และสต็อกให้ถูกต้องก่อนบันทึก");
+              return;
+            }
+            guitar.name = name;
+            guitar.type = typeSelect.value;
+            guitar.price = price;
+            guitar.stock = stock;
+            saveProducts();
+            renderProducts();
+            renderAdmin();
+            renderCart();
+            showToast("บันทึกข้อมูลสินค้าแล้ว");
+          }),
+          makeButton("ลบ", "button small danger", () => {
+            guitars = guitars.filter((item) => item.id !== guitar.id);
+            cart.delete(guitar.id);
+            saveProducts();
+            renderProducts();
+            renderAdmin();
+            renderCart();
+            showToast("ลบสินค้าแล้ว");
+          }, `ลบ ${guitar.name}`)
+        );
+        actionCell.appendChild(actions);
+        row.append(nameCell, imageCell, typeCell, priceCell, stockCell, actionCell);
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById("admin-link").addEventListener("click", () => {
+      adminPanel.hidden = false;
+      renderAdmin();
+    });
+    document.getElementById("close-admin").addEventListener("click", () => {
+      adminPanel.hidden = true;
+    });
+    document.getElementById("add-product-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const price = Number(data.get("price"));
+      const stock = Number(data.get("stock"));
+      if (!name || !Number.isInteger(price) || price < 1 || price > MAX_PRICE ||
+          !Number.isInteger(stock) || stock < 0 || stock > 9999) {
+        showToast("กรอกชื่อ ราคา 1–15,000 บาท และสต็อกให้ถูกต้อง");
+        return;
+      }
+      const guitar = {
+        id: `guitar-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name,
+        type: String(data.get("type")),
+        price,
+        stock
+      };
+      const imageFile = data.get("image");
+      if (imageFile instanceof File && imageFile.size) {
+        try {
+          guitar.image = await readProductImage(imageFile);
+        } catch (error) {
+          console.error("ไม่สามารถอ่านรูปสินค้าได้", error);
+          showToast(error.message || "ไม่สามารถอ่านรูปสินค้าได้");
+          return;
+        }
+      }
+      guitars.push(guitar);
+      if (!saveProducts()) {
+        guitars = guitars.filter((item) => item.id !== guitar.id);
+        return;
+      }
+      form.reset();
+      form.elements.stock.value = "1";
+      renderProducts();
+      renderAdmin();
+      showToast("เพิ่มสินค้าใหม่แล้ว");
+    });
+    document.getElementById("checkout-button").addEventListener("click", () => {
+      const count = cartQuantity();
+      if (!count) return;
+      const gifts = Math.floor(count / 2);
+      const total = Array.from(cart.entries()).reduce((sum, [id, entry]) => {
+        const guitar = guitars.find((item) => item.id === id);
+        return sum + (guitar ? guitar.price * entry.quantity : 0);
+      }, 0);
+      cart.forEach((entry, id) => {
+        const guitar = guitars.find((item) => item.id === id);
+        if (guitar) guitar.stock -= entry.quantity;
+      });
+      saveProducts();
+      cart.clear();
+      renderProducts();
+      renderCart();
+      showToast(`รับคำสั่งซื้อแล้ว ยอด ${total.toLocaleString("th-TH")} บาท${gifts ? ` พร้อมที่ตั้งสายฟรี ${gifts} อัน` : ""}`);
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
